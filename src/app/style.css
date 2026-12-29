@@ -1,0 +1,1552 @@
+@import "./tokens.css";
+@import "./base.css";
+
+main {
+  height: 100dvh;
+  min-height: 620px;
+  max-width: 1560px;
+  margin: auto;
+  display: grid;
+  grid-template-rows: 72px minmax(0, 1fr);
+  position: relative;
+  background: var(--paper);
+  isolation: isolate;
+}
+header,
+.brand,
+.simulation,
+.simulation small,
+.app-heading,
+.location,
+.location span,
+.hint,
+.dock,
+.onair,
+.coachbar,
+.tour,
+.greet,
+.person,
+.remote,
+.message,
+.slider,
+nav {
+  display: flex;
+  align-items: center;
+}
+header {
+  gap: 24px;
+  padding: 0 36px;
+  border-bottom: 1px solid var(--line);
+  background: var(--ivory);
+  z-index: 2;
+}
+.brand {
+  gap: 8px;
+  font: 600 32px var(--serif);
+  letter-spacing: -1.6px;
+}
+.brand span {
+  display: flex;
+  color: var(--rust);
+}
+.simulation {
+  gap: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-right: auto;
+}
+.simulation small {
+  gap: 4px;
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+header button {
+  font-size: 14px;
+  height: 40px;
+}
+header .primary {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 0 16px;
+  height: 40px;
+}
+header .primary span {
+  font-size: 13px;
+  color: var(--muted);
+}
+header .primary:hover:not(:disabled) {
+  background: var(--wash);
+  color: var(--rust);
+}
+.family {
+  max-width: 220px;
+  overflow: clip;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.tabs {
+  display: none;
+}
+.stage {
+  --panel: clamp(312px, 28%, 392px);
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(0, var(--panel)) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+aside {
+  grid-row: 1/3;
+  min-height: 0;
+  min-width: 0;
+  background: var(--ivory);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.app-heading {
+  padding: 0 28px;
+  gap: 8px;
+  min-height: 64px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.app-heading svg {
+  width: 17px;
+}
+.toggle-guide {
+  font-size: 14px;
+  color: var(--rust);
+  margin-left: auto;
+  min-height: 40px;
+}
+.toggle-guide:hover {
+  text-decoration: underline;
+}
+.phone {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  position: relative;
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 28px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--track) transparent;
+}
+.greet,
+.person,
+nav {
+  justify-content: space-between;
+}
+.greet span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.greet h2,
+h3 {
+  font: 500 32px/1.15 var(--serif);
+  letter-spacing: -1px;
+}
+.greet h2 {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: clip;
+  text-overflow: ellipsis;
+}
+.profile {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: var(--rust);
+  background: var(--wash);
+  font-size: 14px;
+}
+.place {
+  isolation: isolate;
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: linear-gradient(142deg, var(--sunlight), var(--sunset));
+  height: 120px;
+  border-radius: 12px;
+  overflow: clip;
+  padding: 16px 16px 48px;
+  margin: 20px 0 24px;
+  color: var(--ink);
+}
+.scene {
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 96px;
+  z-index: -1;
+}
+.scene svg {
+  height: 100%;
+  width: 100%;
+}
+.place.dark {
+  background: var(--dusk);
+  color: var(--ivory);
+}
+.place.dark .scene {
+  filter: saturate(0.45);
+  opacity: 0.6;
+}
+.place strong {
+  display: block;
+  font: 500 22px var(--serif);
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: clip;
+  margin-top: 4px;
+}
+.place .tiny {
+  font-size: 13px;
+}
+.place:hover:not(:disabled) {
+  color: var(--ink);
+  filter: brightness(0.97);
+}
+.place.dark:hover:not(:disabled) {
+  color: var(--ivory);
+}
+.inbox > button {
+  width: 100%;
+  height: 36px;
+  font-size: 17px;
+  justify-content: flex-start;
+}
+.inbox > button svg,
+.message button {
+  margin-left: auto;
+}
+.badge {
+  font-size: 14px;
+  color: var(--rust);
+}
+.message {
+  gap: 12px;
+  min-height: 76px;
+  padding: 8px 0;
+}
+.message b {
+  display: block;
+  max-width: 144px;
+  text-overflow: ellipsis;
+  overflow: clip;
+  white-space: nowrap;
+}
+.message button,
+.remote button,
+.hint button,
+.onair button,
+.close,
+.coachbar button,
+.tour button,
+.dock button {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+}
+.heart {
+  color: var(--rust);
+  display: flex;
+}
+.remote {
+  justify-content: space-evenly;
+  margin-top: 4px;
+}
+.remote button:nth-child(3) {
+  width: 48px;
+  height: 48px;
+  background: var(--ink);
+  color: var(--ivory);
+}
+.remote button:nth-child(3):hover {
+  background: var(--rust);
+}
+.slider {
+  gap: 12px;
+  padding: 12px 4px;
+}
+.slider input {
+  appearance: none;
+  height: 6px;
+  width: 100%;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--rust);
+  border-radius: 50%;
+}
+.broadcast {
+  width: 100%;
+  margin-top: 20px;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.broadcast svg {
+  color: var(--rust);
+}
+.broadcast:active {
+  background: var(--wash);
+}
+nav {
+  border-top: 1px solid var(--line);
+  padding: 12px 20px;
+  gap: 4px;
+}
+nav button {
+  min-height: 48px;
+  min-width: 48px;
+  flex-direction: column;
+  font-size: 13px;
+  gap: 4px;
+  color: var(--muted);
+}
+nav .selected {
+  color: var(--rust);
+}
+article {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 64px minmax(0, 1fr) 40px;
+  justify-items: center;
+  align-items: center;
+}
+.stage {
+  background: radial-gradient(
+    ellipse at 71% 34%,
+    var(--light),
+    var(--paper) 62%
+  );
+}
+.night .stage {
+  background: radial-gradient(
+    ellipse at 71% 34%,
+    var(--paper),
+    var(--evening) 84%
+  );
+}
+.location {
+  gap: 16px;
+  justify-self: start;
+  margin-left: 36px;
+  font-size: 15px;
+  min-width: 0;
+  max-width: calc(100% - 224px);
+}
+.location button {
+  height: 40px;
+  min-width: 0;
+  overflow: clip;
+  white-space: nowrap;
+}
+.location span {
+  font-size: 14px;
+  color: var(--muted);
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.location svg:first-child {
+  width: 16px;
+}
+.location button svg:last-child {
+  width: 16px;
+}
+.model {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1.65;
+  position: relative;
+  touch-action: none;
+}
+article {
+  container-type: size;
+}
+.model {
+  width: min(94cqw, calc((100cqh - 104px) * 1.65));
+  height: auto;
+  aspect-ratio: 1.65;
+}
+.hint,
+.onair {
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.hint svg {
+  width: 16px;
+}
+.onair button {
+  border-radius: 8px;
+  padding: 0 8px;
+  color: var(--rust);
+}
+.onair svg {
+  width: 16px;
+}
+footer {
+  position: absolute;
+  top: 84px;
+  right: 28px;
+  z-index: 2;
+}
+.dock {
+  gap: 4px;
+}
+.dock button {
+  color: var(--muted);
+  position: relative;
+}
+.dock span {
+  display: none;
+}
+.dock button:hover,
+.coachbar button:hover:not(:disabled),
+.hint button:hover,
+.tour button:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--wash);
+}
+
+.coach {
+  width: min(92%, 720px);
+  justify-self: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+  padding: 16px 0 20px;
+}
+.lesson strong {
+  font: 500 38px/1.1 var(--serif);
+  letter-spacing: -1.3px;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.lesson span {
+  display: block;
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 8px auto 0;
+  color: var(--muted);
+  max-width: 580px;
+  text-wrap: pretty;
+}
+.try {
+  margin-top: 20px;
+  min-width: 172px;
+}
+.coachbar {
+  grid-row: 3;
+  gap: 4px;
+  margin-top: 12px;
+  color: var(--muted);
+}
+.coachbar button {
+  font-size: 14px;
+  font-weight: 500;
+}
+.coachbar button:first-child {
+  padding: 0 12px;
+  border-radius: 8px;
+}
+.coachbar button:nth-child(2) {
+  order: -1;
+}
+.coachbar button:last-child {
+  margin-left: 12px;
+  position: relative;
+}
+.coachbar button:last-child::before {
+  content: "";
+  height: 16px;
+  width: 1px;
+  position: absolute;
+  left: -8px;
+  background: var(--line);
+}
+.coachbar svg {
+  width: 16px;
+}
+.reopen {
+  justify-self: center;
+  min-height: 52px;
+  color: var(--rust);
+  margin-bottom: 12px;
+}
+.stage:not(.teaching) {
+  padding-bottom: 104px;
+}
+main:has(.tour) footer {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: auto;
+}
+.tour {
+  gap: 8px;
+  background: var(--ivory);
+  padding: 16px 32px;
+  border-top: 1px solid var(--line);
+  min-height: 96px;
+}
+.tour > div:not(.progress) {
+  flex: 1;
+}
+.tour small {
+  margin-bottom: 4px;
+}
+.tour .primary {
+  border-radius: 12px;
+}
+.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--rust);
+  height: 3px;
+}
+.accessible {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  position: absolute;
+  bottom: 0;
+  background: var(--ivory);
+  border-radius: 8px;
+  max-width: 100%;
+}
+.accessible button {
+  font-size: 13px;
+  padding: 8px;
+  min-height: 36px;
+  white-space: nowrap;
+}
+.accessible button::first-letter {
+  text-transform: uppercase;
+}
+article:has(canvas) .accessible:not(:focus-within) {
+  clip-path: inset(100%);
+  pointer-events: none;
+  bottom: 0;
+  opacity: 0;
+}
+article:has(.model [role="img"]) .hint {
+  display: none;
+}
+article:has(.model [role="img"]) .accessible {
+  position: relative;
+  align-self: start;
+  grid-row: 3;
+}
+.loading {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  color: var(--muted);
+}
+.veil {
+  position: fixed;
+  inset: 0;
+  background: var(--veil);
+
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+.modal {
+  background: var(--ivory);
+  width: min(416px, 94vw);
+  padding: 32px;
+  border-radius: 27px;
+  position: relative;
+  max-height: 94dvh;
+  overflow: auto;
+}
+.modal img {
+  margin: auto;
+  display: block;
+}
+.modal h3 {
+  max-width: none;
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.modal p,
+p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.modal .close {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+}
+.modal .row,
+.person,
+.memory {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.person {
+  justify-content: space-between;
+}
+.person button {
+  display: block;
+  text-align: left;
+}
+.modal .row b {
+  margin-left: auto;
+}
+.memory button,
+.modal > button:not(.row, .primary, .close) {
+  color: var(--rust);
+  margin: 8px 12px 0 0;
+  font-size: 13px;
+}
+.modal label,
+.settings label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0;
+}
+.modal input:not([type="checkbox"]),
+select,
+.settings input[type="time"] {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  width: 100%;
+  padding: 12px;
+  font: 400 15px var(--sans);
+  margin-top: 4px;
+}
+.settings button,
+.body .primary,
+.modal .primary {
+  margin: 16px 0;
+  width: 100%;
+}
+.toast,
+.cancel {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--ivory);
+  padding: 12px 20px;
+  border-radius: 32px;
+  z-index: 10;
+  pointer-events: none;
+}
+.cancel {
+  bottom: 154px;
+  background: var(--rust);
+  pointer-events: all;
+}
+
+.languages fieldset {
+  border: 1px solid var(--line);
+  margin: 16px 0 8px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.languages legend {
+  font-size: 13px;
+  font-weight: 600;
+}
+.languages fieldset label {
+  font-size: 13px;
+  margin: 0;
+}
+.languages input {
+  accent-color: var(--rust);
+  margin: 0 8px 0 0;
+  vertical-align: middle;
+}
+.languages small {
+  line-height: 1.45;
+  color: var(--muted);
+}
+.languages label {
+  line-height: 1.4;
+}
+
+.modal {
+  scrollbar-width: thin;
+}
+.modal h3 {
+  padding-right: 32px;
+}
+.modal button:not(.primary) {
+  min-height: 40px;
+}
+.modal .row svg:last-child {
+  margin-left: auto;
+}
+.modal .row,
+.person,
+.memory {
+  overflow-wrap: anywhere;
+}
+.modal .close {
+  right: 16px;
+  top: 20px;
+}
+.memory button,
+.person button,
+.settings button {
+  min-height: 40px;
+}
+.memory button {
+  margin: 0 12px 0 0;
+}
+.memory strong {
+  display: block;
+}
+.body .primary,
+.settings .primary {
+  margin: 16px 0;
+}
+.settings input,
+.settings select,
+.modal input,
+.modal select {
+  accent-color: var(--rust);
+}
+.showcard {
+  background: var(--wash);
+  border-radius: 12px;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 16px 12px;
+  text-align: left;
+  font-size: 15px;
+}
+.showcard small {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.showcard svg {
+  width: 16px;
+}
+.directory .row {
+  padding: 12px 0;
+  gap: 12px;
+  font-size: 15px;
+}
+.directory .row span {
+  color: var(--rust);
+  font-size: 14px;
+}
+.directory .row svg {
+  width: 16px;
+}
+.directory .row svg:first-child {
+  margin: 0;
+}
+.modal:has(.prototype) {
+  width: min(460px, 94vw);
+}
+.prototype img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.prototype h4 {
+  font: 500 20px var(--serif);
+  margin: 16px 0 4px;
+}
+.prototype p {
+  font-size: 14px;
+  margin: 4px 0 8px;
+}
+.phone .guided-control,
+.spotlight {
+  outline: 2px solid var(--rust);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 8px var(--halo);
+}
+.phone
+  :is(
+    .playback-options,
+    .languages,
+    .person button,
+    .settings button,
+    .memory,
+    .inbox
+  ).guided-control {
+  border-radius: 8px;
+}
+.phone .playback-options,
+.phone .languages {
+  display: flow-root;
+}
+.toast,
+.cancel {
+  left: calc(50% + min(14%, 196px));
+  bottom: 16px;
+  transform: translateX(-50%);
+  text-align: center;
+  padding: 12px 20px;
+  max-width: 90%;
+  width: max-content;
+  font-size: 14px;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+.cancel {
+  bottom: 76px;
+}
+.cancel:active:not(:disabled) {
+  transform: translateX(-50%);
+}
+@media (min-width: 800px) and (min-height: 900px) {
+  .app-heading {
+    min-height: 80px;
+  }
+  .place {
+    height: 148px;
+    margin: 28px 0;
+  }
+  .scene {
+    height: 116px;
+  }
+  .body {
+    padding: 20px 32px;
+  }
+  .message {
+    min-height: 96px;
+  }
+  .broadcast {
+    margin-top: 36px;
+  }
+  .coach {
+    padding: 24px 0 40px;
+  }
+  .lesson strong {
+    font-size: 44px;
+  }
+  .coachbar {
+    margin-top: 20px;
+  }
+  .try {
+    margin-top: 24px;
+  }
+}
+@media (min-width: 800px) and (max-width: 1050px) {
+  header {
+    padding: 0 24px;
+    gap: 16px;
+  }
+  .simulation span,
+  .family {
+    display: none;
+  }
+  .simulation small {
+    border: 0;
+    padding: 0;
+  }
+  .location {
+    margin-left: 16px;
+    gap: 8px;
+    font-size: 14px;
+    max-width: calc(100% - 188px);
+  }
+  .location svg:first-child {
+    display: none;
+  }
+  footer {
+    right: 12px;
+  }
+  .app-heading,
+  .body {
+    padding-inline: 20px;
+  }
+  .lesson strong {
+    font-size: 32px;
+  }
+}
+@media (min-width: 800px) and (max-height: 790px) {
+  .place {
+    height: 104px;
+    margin: 12px 0 16px;
+    padding: 12px 16px 48px;
+  }
+  .scene {
+    height: 80px;
+  }
+  .app-heading {
+    min-height: 52px;
+  }
+  .body {
+    padding-block: 4px 12px;
+  }
+  .message {
+    min-height: 64px;
+  }
+  .broadcast {
+    margin-top: 12px;
+  }
+  .coach {
+    padding: 8px 0 12px;
+  }
+  .try {
+    margin-top: 16px;
+  }
+  .coachbar {
+    margin-top: 8px;
+  }
+  .lesson strong {
+    font-size: 34px;
+  }
+}
+@media (min-width: 800px) and (max-height: 690px) {
+  main {
+    grid-template-rows: 60px minmax(0, 1fr);
+  }
+  .app-heading {
+    min-height: 44px;
+  }
+  .place {
+    margin: 8px 0;
+    height: 84px;
+    padding: 8px 12px 32px;
+  }
+  .scene {
+    height: 60px;
+  }
+  .broadcast {
+    min-height: 40px;
+    margin-top: 4px;
+  }
+  .message {
+    min-height: 52px;
+  }
+  .slider {
+    padding: 8px 4px;
+  }
+  nav {
+    padding: 8px 16px;
+  }
+  .greet h2 {
+    font-size: 26px;
+  }
+  footer {
+    top: 72px;
+  }
+  .coach {
+    padding-top: 0;
+  }
+  .lesson strong {
+    font-size: 28px;
+  }
+  .try {
+    height: 44px;
+    margin-top: 8px;
+  }
+  .coachbar {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 799px) {
+  main {
+    min-height: 600px;
+    grid-template-rows: 60px 44px minmax(0, 1fr);
+  }
+  header {
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 26px;
+    gap: 4px;
+  }
+  .brand span svg {
+    width: 24px;
+  }
+  .simulation span,
+  .family,
+  .invite svg,
+  header .primary span {
+    display: none;
+  }
+  .simulation small {
+    font-size: 12px;
+    padding: 0;
+    border: 0;
+  }
+  header button {
+    font-size: 13px;
+  }
+  header .primary {
+    border: none;
+    padding: 0 4px;
+    gap: 4px;
+  }
+  header .primary b {
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    align-items: center;
+    background: var(--ivory);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs button {
+    height: 44px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 0 16px;
+  }
+  .app .tabs button:first-child,
+  .radio .tabs button:last-child {
+    border-color: var(--rust);
+    color: var(--rust);
+  }
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    background: radial-gradient(
+      ellipse at 50% 28%,
+      var(--light),
+      var(--paper) 80%
+    );
+  }
+  .radio aside,
+  .app article,
+  .app-heading {
+    display: none;
+  }
+  aside {
+    grid-row: 1;
+    background: var(--ivory);
+    border: 0;
+  }
+  .phone {
+    width: min(100%, 460px);
+    margin: auto;
+    height: 100%;
+  }
+  .body {
+    padding: 16px 24px;
+  }
+  .place {
+    height: 104px;
+    margin: 12px 0;
+  }
+  .scene {
+    height: 84px;
+  }
+  .tiny {
+    line-height: 1.1;
+  }
+  .greet h2 {
+    font-size: 26px;
+  }
+  .greet span {
+    font-size: 14px;
+  }
+  .broadcast {
+    margin-top: 8px;
+    min-height: 44px;
+  }
+  .message {
+    min-height: 60px;
+  }
+  .slider {
+    padding: 8px 4px;
+  }
+  nav {
+    padding: 8px 16px;
+    gap: 4px;
+  }
+  article {
+    grid-template-rows: 56px minmax(0, 1fr) 40px;
+  }
+  .location {
+    margin-left: 16px;
+    max-width: calc(100% - 168px);
+    gap: 8px;
+  }
+  .location button {
+    font-size: 14px;
+  }
+  .location span {
+    font-size: 13px;
+  }
+  .location svg:first-child {
+    display: none;
+  }
+  .model {
+    width: min(100cqw, calc((100cqh - 96px) * 1.65));
+  }
+  footer {
+    right: 12px;
+    top: 112px;
+  }
+  .app footer:not(:has(.tour)) {
+    top: 62px;
+    right: 8px;
+  }
+  .app .tabs {
+    justify-content: flex-start;
+    gap: 4px;
+    padding-left: 8px;
+  }
+  .dock {
+    gap: 0;
+  }
+  .dock button {
+    min-width: 36px;
+  }
+  .dock button svg {
+    width: 17px;
+  }
+  .coach {
+    padding: 16px 0 max(16px, env(safe-area-inset-bottom));
+    width: min(92%, 500px);
+  }
+  .lesson strong {
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+  .lesson span {
+    font-size: 15px;
+    line-height: 1.4;
+    max-width: 390px;
+  }
+  .try {
+    margin-top: 16px;
+    width: min(100%, 304px);
+  }
+  .coachbar {
+    margin-top: 8px;
+  }
+  .app .coach {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    justify-items: start;
+    padding-block: 12px;
+  }
+  .app .lesson {
+    grid-column: 1/3;
+  }
+  .app .lesson strong {
+    font-size: 20px;
+    letter-spacing: -0.4px;
+  }
+  .app .lesson span {
+    margin-top: 4px;
+    max-width: none;
+    font-size: 14px;
+  }
+  .app .coachbar {
+    grid-row: 2;
+    margin: 0;
+    gap: 0;
+  }
+  .app .try {
+    min-width: 0;
+    padding: 0 16px;
+    width: auto;
+    font-size: 14px;
+    height: 40px;
+    margin: 0;
+  }
+  .app .coachbar button:last-child {
+    margin-left: 0;
+  }
+  .app .coachbar button:last-child:before {
+    display: none;
+  }
+  .app .coachbar button {
+    min-width: 36px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+  .app .coachbar button:first-child svg {
+    display: none;
+  }
+  .toast,
+  .cancel {
+    left: 50%;
+    bottom: 184px;
+    font-size: 13px;
+  }
+  .cancel {
+    bottom: 244px;
+  }
+  .tour {
+    padding: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 14px;
+    text-align: center;
+  }
+  .tour > div:not(.progress) {
+    flex: 0 0 100%;
+  }
+  .stage:not(.teaching) {
+    padding-bottom: 148px;
+  }
+  .onair {
+    font-size: 13px;
+  }
+  .accessible button {
+    font-size: 12px;
+    padding: 4px;
+  }
+  .modal {
+    padding: 24px;
+  }
+  .modal h3 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 799px) and (max-height: 810px) {
+  .body {
+    padding-block: 8px;
+  }
+  .greet span {
+    display: none;
+  }
+  .greet h2 {
+    font-size: 24px;
+  }
+  .profile {
+    height: 32px;
+    width: 32px;
+  }
+  .place {
+    height: 76px;
+    margin: 8px 0;
+    padding: 8px 12px 24px;
+  }
+  .scene {
+    height: 52px;
+  }
+  .place strong {
+    font-size: 18px;
+  }
+  .remote {
+    margin-top: 0;
+  }
+  .message {
+    min-height: 48px;
+    padding: 4px 0;
+  }
+  .message small {
+    font-size: 13px;
+  }
+  .coach {
+    padding: 8px 0;
+  }
+  .lesson strong {
+    font-size: 26px;
+  }
+  .try {
+    margin-top: 12px;
+    height: 44px;
+  }
+  .coachbar {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 365px) {
+  header {
+    gap: 8px;
+    padding: 0 8px;
+  }
+  .brand span {
+    display: none;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  .location {
+    margin-left: 8px;
+    gap: 4px;
+    max-width: calc(100% - 152px);
+  }
+  .location button {
+    font-size: 13px;
+  }
+  footer {
+    right: 4px;
+  }
+  .dock button {
+    min-width: 32px;
+  }
+  .app .try {
+    padding-inline: 8px;
+  }
+  .body {
+    padding-inline: 16px;
+  }
+  .app .coachbar button {
+    min-width: 32px;
+  }
+}
+@media (max-width: 799px) and (max-height: 735px) {
+  .body {
+    padding-block: 8px;
+  }
+  .greet {
+    display: none;
+  }
+  .broadcast {
+    margin-top: 4px;
+  }
+  .phone .place {
+    margin: 0;
+    height: 64px;
+  }
+  .scene {
+    height: 44px;
+  }
+  .inbox > button {
+    height: 32px;
+  }
+  .message {
+    min-height: 40px;
+    padding: 0;
+  }
+  .remote button:nth-child(3) {
+    width: 40px;
+    height: 40px;
+  }
+  .slider {
+    padding-block: 4px;
+  }
+  nav {
+    padding: 4px 16px;
+  }
+  nav button {
+    min-height: 40px;
+    font-size: 12px;
+  }
+  .app .coach {
+    padding-block: 8px;
+    gap: 4px;
+  }
+  .app .lesson span {
+    line-height: 1.25;
+    font-size: 13px;
+  }
+}
+@media (min-width: 1010px) {
+  .dock button {
+    font-size: 13px;
+    font-weight: 500;
+    gap: 4px;
+    padding: 0 8px;
+    border-radius: 8px;
+  }
+  .dock button svg {
+    width: 16px;
+  }
+  .dock span:not(.tools-label) {
+    display: inline;
+  }
+  .location {
+    max-width: calc(100% - 468px);
+  }
+}
+
+@media (max-width: 799px) {
+  .zoom-help,
+  .dock button[aria-label="Morning"],
+  .dock button[aria-label="Nighttime"],
+  .dock button[aria-label="Sample message"] {
+    display: none;
+  }
+  .dock .tools-label {
+    display: inline;
+  }
+  .dock button {
+    gap: 4px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  .dock button:last-child {
+    padding-inline: 4px;
+  }
+  .dock button:last-child span {
+    display: inline;
+  }
+  header .primary b {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .location {
+    max-width: calc(100% - 140px);
+  }
+  .app .tabs button {
+    padding-inline: 12px;
+  }
+  article:has(.model [role="img"]) .accessible {
+    align-self: center;
+  }
+  .coach {
+    padding-bottom: 16px;
+  }
+}
+@media (max-width: 430px) {
+  header {
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  header .primary svg {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  header {
+    gap: 4px;
+    padding: 0 8px;
+  }
+  header button,
+  header .primary b {
+    font-size: 12px;
+  }
+  .app .tabs button {
+    padding-inline: 8px;
+  }
+  .location {
+    max-width: calc(100% - 128px);
+  }
+}
+@media (pointer: coarse) {
+  .zoom-help {
+    display: none;
+  }
+}
+.control-hint {
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  max-width: min(260px, calc(100% - 16px));
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.button-help {
+  display: none;
+}
+.person.self button:disabled {
+  background: none;
+  color: var(--muted);
+  border: 0;
+}
+@media (any-pointer: coarse), (hover: none) {
+  .button-help,
+  .modal > .button-help:not(.row, .primary, .close) {
+    display: inline-flex;
+    flex: none;
+    width: 36px;
+    height: 40px;
+    margin: 0;
+    color: var(--muted);
+  }
+  .button-help[aria-pressed="true"],
+  .modal > .button-help[aria-pressed="true"]:not(.row, .primary, .close) {
+    color: var(--rust);
+    background: var(--wash);
+    border-radius: 12px;
+  }
+  .modal > .button-help {
+    position: absolute;
+    right: 60px;
+    top: 20px;
+  }
+  .modal h3,
+  .modal:has(.prototype) h3 {
+    padding-right: 76px;
+  }
+}
+@media (max-width: 470px) and (any-pointer: coarse),
+  (max-width: 470px) and (hover: none) {
+  header {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  header .brand span {
+    display: none;
+  }
+  header .brand {
+    font-size: 22px;
+  }
+  header .button-help {
+    width: 32px;
+  }
+  header .primary svg {
+    display: none;
+  }
+}
+@media (max-width: 355px) and (any-pointer: coarse),
+  (max-width: 355px) and (hover: none) {
+  header .simulation small {
+    font-size: 11px;
+  }
+  header .simulation svg {
+    display: none;
+  }
+  header .brand {
+    font-size: 20px;
+  }
+  header .primary {
+    padding-inline: 0;
+  }
+}
